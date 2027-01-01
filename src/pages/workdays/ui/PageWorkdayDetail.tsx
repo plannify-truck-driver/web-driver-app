@@ -1,7 +1,8 @@
+import { Banner } from "@/shared/components/Banner"
 import { useState } from "react"
 import { type UseFormReturn } from "react-hook-form"
 import { useTranslation } from "react-i18next"
-import { ArrowLeftIcon, LockIcon, SaveIcon, Trash2Icon, X } from "lucide-react"
+import { ArrowLeftIcon, LockIcon, SaveIcon, Trash2Icon } from "lucide-react"
 import z from "zod"
 import { editWorkdayFormSchema } from "@/shared/zod/edit-workday"
 import { FieldGroup } from "@/shared/components/ui/Field"
@@ -128,27 +129,14 @@ export default function PageWorkdayDetail({
           </FieldGroup>
 
           {showDocumentGeneratedError && !isDeleteDialogOpen && (
-            <div className="from-destructive/5 to-destructive/10 relative overflow-hidden rounded-xl border bg-gradient-to-br p-4">
-              <button
-                onClick={onDismissDocumentGeneratedError}
-                className="text-muted-foreground/60 hover:text-muted-foreground absolute top-3 right-3 cursor-pointer rounded p-0.5 transition-colors"
-              >
-                <X size={14} />
-              </button>
-              <div className="flex items-start gap-3 pr-4 sm:items-center">
-                <div className="bg-destructive/10 flex size-9 shrink-0 items-center justify-center rounded-full">
-                  <LockIcon className="text-destructive size-4" />
-                </div>
-                <p className="text-sm leading-relaxed">
-                  {t("pages.workdays.errors.workday-document-already-generated", {
-                    month: new Date(workdayDate + "T00:00:00").toLocaleDateString(i18n.language, {
-                      month: "long",
-                    }),
-                    year: new Date(workdayDate + "T00:00:00").getFullYear(),
-                  })}
-                </p>
-              </div>
-            </div>
+            <Banner variant="error" icon={<LockIcon />} onDismiss={onDismissDocumentGeneratedError}>
+              {t("pages.workdays.errors.workday-document-already-generated", {
+                month: new Date(workdayDate + "T00:00:00").toLocaleDateString(i18n.language, {
+                  month: "long",
+                }),
+                year: new Date(workdayDate + "T00:00:00").getFullYear(),
+              })}
+            </Banner>
           )}
           <Button
             type="submit"

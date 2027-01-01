@@ -1,14 +1,5 @@
-import {
-  ArrowLeftIcon,
-  BellIcon,
-  ClockIcon,
-  LaptopIcon,
-  MonitorIcon,
-  RotateCcwIcon,
-  SmartphoneIcon,
-  TabletIcon,
-  TimerIcon,
-} from "lucide-react"
+import { Banner } from "@/shared/components/Banner"
+import { ArrowLeftIcon, BellIcon, ClockIcon, RotateCcwIcon, TimerIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { useState, useEffect } from "react"
 import { Switch } from "@/shared/components/ui/Switch"
@@ -18,7 +9,7 @@ import { WorkdayTableRow1 } from "@/shared/components/workdayTableRows/WorkdayTa
 import { WorkdayTableRow2 } from "@/shared/components/workdayTableRows/WorkdayTableRow2"
 import { WorkdayTableRow3 } from "@/shared/components/workdayTableRows/WorkdayTableRow3"
 import { cn } from "@/lib/utils"
-import { Check } from "lucide-react"
+import { Check, InfoIcon } from "lucide-react"
 import type { Workday } from "@/shared/models/workday"
 
 const DEFAULT_SHOW_SECONDS = false
@@ -103,11 +94,7 @@ export default function PageApplicationPreferences({
         </h1>
       </div>
 
-      <div className="flex items-center gap-3 rounded-lg border border-blue-200 bg-blue-50/60 px-4 py-3 text-sm text-blue-700 dark:border-blue-800/60 dark:bg-blue-950/20 dark:text-blue-400">
-        <SmartphoneIcon className="size-4 shrink-0 md:hidden" />
-        <TabletIcon className="hidden size-4 shrink-0 md:block lg:hidden" />
-        <LaptopIcon className="hidden size-4 shrink-0 lg:block xl:hidden" />
-        <MonitorIcon className="hidden size-4 shrink-0 xl:block" />
+      <Banner variant="info" compact icon={<InfoIcon />}>
         <p className="md:hidden">
           {t("pages.settings.application-preferences.device-notice-phone")}
         </p>
@@ -117,7 +104,7 @@ export default function PageApplicationPreferences({
         <p className="hidden lg:block">
           {t("pages.settings.application-preferences.device-notice-computer")}
         </p>
-      </div>
+      </Banner>
 
       {/* Display */}
       <div className="flex flex-col gap-1.5">

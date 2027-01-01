@@ -1,3 +1,4 @@
+import { Banner } from "@/shared/components/Banner"
 import { Loader } from "@/shared/components/Loader"
 import { Button } from "@/shared/components/ui/Button"
 import { Skeleton } from "@/shared/components/ui/Skeleton"
@@ -110,10 +111,9 @@ export default function PageVerifyAccount({
         {t("pages.authentication.token-verify-account.description")}
       </p>
       {message?.error && (
-        <div className="text-warning flex flex-row gap-2">
-          <TriangleAlert />
-          <p>{message.error}</p>
-        </div>
+        <Banner variant="warning" icon={<TriangleAlert />}>
+          {message.error}
+        </Banner>
       )}
       {loading && <Loader />}
     </div>

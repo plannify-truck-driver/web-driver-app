@@ -1,3 +1,4 @@
+import { Banner } from "@/shared/components/Banner"
 import { getInformationMessage } from "@/shared/functions/getInformationMessage"
 import { getInformationPeriod } from "@/shared/functions/getInformationPeriod"
 import { getVisibleInformations } from "@/shared/functions/getVisibleInformations"
@@ -30,44 +31,24 @@ export function InformationsBanner({ informations, driver }: InformationsBannerP
         const message = replaceInformationVariables(rawMessage, driver)
 
         const isWarning = information.type === "WARNING"
-        const period = getInformationPeriod(information, i18n.language, t)
+        const period = information.show_dates
+          ? getInformationPeriod(information, i18n.language, t)
+          : null
 
         return (
-          <div
+          <Banner
             key={`${information.start_at}-${index}`}
-            className={
+            variant={isWarning ? "warning" : "info"}
+            icon={isWarning ? <TriangleAlertIcon /> : <InfoIcon />}
+            title={t(
               isWarning
-                ? "to-background flex flex-col gap-2 rounded-lg border border-amber-200 bg-gradient-to-br from-amber-500/10 p-4 dark:border-amber-900/50"
-                : "to-background flex flex-col gap-2 rounded-lg border border-blue-200 bg-gradient-to-br from-blue-500/10 p-4 dark:border-blue-900/50"
-            }
+                ? "pages.account.informations.warning-label"
+                : "pages.account.informations.info-label"
+            )}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span
-                className={
-                  isWarning
-                    ? "flex items-center gap-2 text-sm font-medium text-amber-600 dark:text-amber-400"
-                    : "flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400"
-                }
-              >
-                {isWarning ? (
-                  <TriangleAlertIcon className="size-4" />
-                ) : (
-                  <InfoIcon className="size-4" />
-                )}
-                {t(
-                  isWarning
-                    ? "pages.account.informations.warning-label"
-                    : "pages.account.informations.info-label"
-                )}
-              </span>
-              <span className="bg-muted text-muted-foreground rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap">
-                {period}
-              </span>
-            </div>
-            <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-line">
-              {message}
-            </p>
-          </div>
+            {period != null && <p className="text-muted-foreground text-xs leading-5">{period}</p>}
+            <p className="whitespace-pre-line">{message}</p>
+          </Banner>
         )
       })}
     </div>
