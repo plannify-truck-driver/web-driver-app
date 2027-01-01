@@ -1,3 +1,4 @@
+import { Banner } from "@/shared/components/Banner"
 import { AddWorkdayButton } from "@/shared/components/AddWorkdayButton"
 import { AddWorkdayDialog } from "@/shared/components/AddWorkdayDialog"
 import { PeriodSelector } from "@/shared/components/PeriodSelector"
@@ -7,7 +8,6 @@ import { StatWorkedDays } from "@/shared/components/statistics/StatWorkedDays"
 import { Button } from "@/shared/components/ui/Button"
 import { ButtonGroup } from "@/shared/components/ui/ButtonGroup"
 import { WorkdayTable } from "@/shared/components/WorkdayTable"
-import { cn } from "@/lib/utils"
 import { formatThousands } from "@/shared/functions/formatThousands"
 import { upperCaseFirstLetter } from "@/shared/functions/upperCaseFirstLetter"
 import type { RestPeriod } from "@/shared/models/rest-period"
@@ -206,61 +206,34 @@ export default function PageWorkdays({
       ) : (
         <>
           {isCreationLimitLow && creationLimit && (
-            <div
-              className={cn(
-                "relative overflow-hidden rounded-xl border bg-gradient-to-br p-5",
+            <Banner
+              variant={isCreationLimitExhausted ? "error" : "warning"}
+              icon={<TriangleAlertIcon />}
+              title={t(
                 isCreationLimitExhausted
-                  ? "from-destructive/5 to-destructive/10"
-                  : "from-amber-500/5 to-amber-500/10"
+                  ? "pages.workdays.creation-limit-banner.exhausted-title"
+                  : "pages.workdays.creation-limit-banner.low-title"
               )}
             >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-                <div
-                  className={cn(
-                    "flex size-11 shrink-0 items-center justify-center rounded-full",
-                    isCreationLimitExhausted ? "bg-destructive/10" : "bg-amber-500/10"
-                  )}
-                >
-                  <TriangleAlertIcon
-                    className={cn(
-                      "size-5",
-                      isCreationLimitExhausted ? "text-destructive" : "text-amber-500"
-                    )}
+              <p>
+                {t(
+                  isCreationLimitExhausted
+                    ? "pages.workdays.creation-limit-banner.exhausted-description"
+                    : "pages.workdays.creation-limit-banner.low-description"
+                )}
+              </p>
+              <div className="mt-3 flex items-center gap-2">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
+                  <div
+                    className="bg-foreground h-full rounded-full transition-all"
+                    style={{ width: `${Math.max(creationLimitPercentage ?? 0, 2)}%` }}
                   />
                 </div>
-                <div className="flex-1">
-                  <p className="font-semibold">
-                    {t(
-                      isCreationLimitExhausted
-                        ? "pages.workdays.creation-limit-banner.exhausted-title"
-                        : "pages.workdays.creation-limit-banner.low-title"
-                    )}
-                  </p>
-                  <p className="text-muted-foreground mt-0.5 text-sm leading-relaxed">
-                    {t(
-                      isCreationLimitExhausted
-                        ? "pages.workdays.creation-limit-banner.exhausted-description"
-                        : "pages.workdays.creation-limit-banner.low-description"
-                    )}
-                  </p>
-                  <div className="mt-3 flex items-center gap-2">
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
-                      <div
-                        className={cn(
-                          "h-full rounded-full transition-all",
-                          (creationLimitPercentage ?? 0) <= 10 ? "bg-red-500" : "bg-amber-500"
-                        )}
-                        style={{ width: `${Math.max(creationLimitPercentage ?? 0, 2)}%` }}
-                      />
-                    </div>
-                    <span className="text-muted-foreground shrink-0 text-xs font-medium tabular-nums">
-                      {formatThousands(creationLimit.remaining)}/
-                      {formatThousands(creationLimit.limit)}
-                    </span>
-                  </div>
-                </div>
+                <span className="text-muted-foreground shrink-0 text-xs font-medium tabular-nums">
+                  {formatThousands(creationLimit.remaining)}/{formatThousands(creationLimit.limit)}
+                </span>
               </div>
-            </div>
+            </Banner>
           )}
           <div className="flex w-full flex-col gap-3">
             <p className="text-muted-foreground block font-mono text-sm uppercase sm:hidden">

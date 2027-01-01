@@ -1,3 +1,4 @@
+import { Banner } from "@/shared/components/Banner"
 import { Button } from "@/shared/components/ui/Button"
 import { ConfirmResetPasswordForm } from "@/shared/forms/ConfirmResetPassword"
 import type { editPasswordFormSchema } from "@/shared/zod/edit-password"
@@ -32,10 +33,9 @@ export default function PageResetPassword({
   if (invalidParams) {
     return (
       <div className="flex flex-col items-center gap-4">
-        <div className="text-warning flex flex-row gap-2">
-          <TriangleAlert />
-          <p>{t("pages.authentication.token-reset-password.invalid-url-parameters")}</p>
-        </div>
+        <Banner variant="warning" icon={<TriangleAlert />}>
+          {t("pages.authentication.token-reset-password.invalid-url-parameters")}
+        </Banner>
       </div>
     )
   }

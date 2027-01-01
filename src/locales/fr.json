@@ -128,8 +128,7 @@
       "workday-end-disabled": "Le délai de {{maxHours}}h pour terminer votre journée a été dépassé. Veuillez attendre demain ou configurer une durée maximale différente dans les vos préférences d'application.",
       "suggest-configure-rest-title": "Automatisez la détection de vos coupures",
       "suggest-configure-rest-description": "Configurez vos coupures pour que Plannify puisse attribuer automatiquement la bonne durée de pause lorsque vous terminez votre journée.",
-      "suggest-configure-rest-action": "Configurer les coupures",
-      "suggest-configure-rest-dismiss": "Masquer"
+      "suggest-configure-rest-action": "Configurer les coupures"
     },
     "workdays": {
       "page-title": "Journées",
@@ -206,7 +205,6 @@
       "add-workday": "Ajouter une journée",
       "generated-banner-title": "Certains relevés ont été générés définitivement",
       "generated-banner-description": "Les relevés marqués <badge></badge> sont figés et leurs journées ne peuvent plus être modifiées. Ce processus se déclenche automatiquement à partir de {{months}} mois.",
-      "generated-banner-dismiss": "Masquer",
       "generated-banner-why": "Découvrez pourquoi",
       "upcoming-banner-title_one": "Un relevé va bientôt être généré définitivement",
       "upcoming-banner-title_other": "Des relevés vont bientôt être générés définitivement",
@@ -817,6 +815,7 @@
   "common": {
     "load-error": "Impossible de charger certaines données. Vérifiez votre connexion internet puis réessayez.",
     "retry": "Réessayer",
+    "close": "Fermer",
     "back": "Retour",
     "next": "Suivant",
     "continue": "Continuer",

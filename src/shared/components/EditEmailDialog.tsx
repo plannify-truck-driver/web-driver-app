@@ -1,3 +1,4 @@
+import { Banner } from "@/shared/components/Banner"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/Dialog"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "./ui/Drawer"
@@ -8,7 +9,7 @@ import type { editEmailFormSchema } from "@/shared/zod/edit-email"
 import { Field, FieldError, FieldGroup, FieldLabel } from "./ui/Field"
 import { Input } from "./ui/Input"
 import { Button } from "./ui/Button"
-import { XIcon, TriangleAlertIcon } from "lucide-react"
+import { TriangleAlertIcon, XIcon } from "lucide-react"
 
 interface EditEmailDialogProps {
   isOpen: boolean
@@ -31,10 +32,9 @@ function EditEmailForm({
       onSubmit={form.handleSubmit(onSubmit)}
       className="flex flex-col gap-4"
     >
-      <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50/60 px-4 py-3 text-sm text-amber-700 dark:border-amber-800/60 dark:bg-amber-950/20 dark:text-amber-400">
-        <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" />
-        <p>{t("components.edit-email-dialog.unverification-warning")}</p>
-      </div>
+      <Banner variant="warning" compact icon={<TriangleAlertIcon />}>
+        {t("components.edit-email-dialog.unverification-warning")}
+      </Banner>
       <FieldGroup>
         <Controller
           name="email"

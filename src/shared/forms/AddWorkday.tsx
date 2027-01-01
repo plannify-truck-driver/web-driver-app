@@ -1,3 +1,4 @@
+import { Banner } from "@/shared/components/Banner"
 import { useMemo, useState } from "react"
 import { Controller, type UseFormReturn } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -145,17 +146,12 @@ export function AddWorkdayForm({
               {t("forms.add-workday.errors.workday-garbage-already-exists")}
             </p>
           ) : errorCode === "WORKDAY_DOCUMENT_ALREADY_GENERATED" ? (
-            <div className="from-destructive/5 to-destructive/10 relative flex items-start gap-3 overflow-hidden rounded-xl border bg-gradient-to-br p-4 pr-4 sm:items-center">
-              <div className="bg-destructive/10 flex size-9 shrink-0 items-center justify-center rounded-full">
-                <LockIcon className="text-destructive size-4" />
-              </div>
-              <p className="text-sm leading-relaxed">
-                {t("pages.workdays.errors.workday-document-already-generated", {
-                  month: dateValue.toLocaleDateString(i18n.language, { month: "long" }),
-                  year: dateValue.getFullYear(),
-                })}
-              </p>
-            </div>
+            <Banner variant="error" icon={<LockIcon />}>
+              {t("pages.workdays.errors.workday-document-already-generated", {
+                month: dateValue.toLocaleDateString(i18n.language, { month: "long" }),
+                year: dateValue.getFullYear(),
+              })}
+            </Banner>
           ) : (
             <p className="text-center">{t("forms.add-workday.errors.generic")}</p>
           )

@@ -1,4 +1,5 @@
-import { ArrowLeftIcon, CircleQuestionMarkIcon, SettingsIcon } from "lucide-react"
+import { Banner } from "@/shared/components/Banner"
+import { ArrowLeftIcon, InfoIcon, SettingsIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { useTranslation } from "react-i18next"
 import { Skeleton } from "@/shared/components/ui/Skeleton"
@@ -45,10 +46,9 @@ export default function PageMailPreferences({
       </div>
 
       {preferences.length > 0 && (
-        <div className="flex items-center gap-3 rounded-lg border border-blue-200 bg-blue-50/60 px-4 py-3 text-sm text-blue-700 dark:border-blue-800/60 dark:bg-blue-950/20 dark:text-blue-400">
-          <CircleQuestionMarkIcon className="size-4 shrink-0" />
-          <p>{t("pages.account.mail-preferences.support-help")}</p>
-        </div>
+        <Banner variant="info" compact icon={<InfoIcon />}>
+          {t("pages.account.mail-preferences.support-help")}
+        </Banner>
       )}
 
       <div className="flex flex-col gap-1.5">

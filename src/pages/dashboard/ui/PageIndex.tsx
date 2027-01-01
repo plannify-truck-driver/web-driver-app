@@ -1,3 +1,4 @@
+import { Banner } from "@/shared/components/Banner"
 import type { Workday } from "@/shared/models/workday"
 import type { PeriodOfTime } from "../feature/PageIndexFeature"
 import { PeriodSelector } from "@/shared/components/PeriodSelector"
@@ -202,22 +203,9 @@ export default function PageDashboardIndex({
         />
       )}
       {showDocumentGeneratedError && (
-        <div className="from-destructive/5 to-destructive/10 relative overflow-hidden rounded-xl border bg-gradient-to-br p-4">
-          <button
-            onClick={onDismissDocumentGeneratedError}
-            className="text-muted-foreground/60 hover:text-muted-foreground absolute top-3 right-3 cursor-pointer rounded p-0.5 transition-colors"
-          >
-            <X size={14} />
-          </button>
-          <div className="flex items-start gap-3 pr-4 sm:items-center">
-            <div className="bg-destructive/10 flex size-9 shrink-0 items-center justify-center rounded-full">
-              <LockIcon className="text-destructive size-4" />
-            </div>
-            <p className="text-sm leading-relaxed">
-              {t("pages.dashboard.workday-document-already-generated")}
-            </p>
-          </div>
-        </div>
+        <Banner variant="error" icon={<LockIcon />} onDismiss={onDismissDocumentGeneratedError}>
+          {t("pages.dashboard.workday-document-already-generated")}
+        </Banner>
       )}
       <div className="flex w-full flex-col gap-3">
         <p className="text-muted-foreground block font-mono text-sm uppercase sm:hidden">
@@ -243,32 +231,21 @@ export default function PageDashboardIndex({
         </div>
       </div>
       {showRestPeriodSuggestion && (
-        <div className="from-primary/5 to-primary/10 relative overflow-hidden rounded-xl border bg-gradient-to-br p-5">
-          <CoffeeIcon className="text-primary/8 pointer-events-none absolute -right-3 -bottom-3 size-24 rotate-12" />
-          <button
-            onClick={onDismissRestPeriodSuggestion}
-            className="text-muted-foreground/60 hover:text-muted-foreground absolute top-3 right-3 cursor-pointer rounded p-0.5 transition-colors"
-            aria-label={t("pages.dashboard.suggest-configure-rest-dismiss")}
-          >
-            <X size={14} />
-          </button>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-            <div className="bg-primary/10 flex size-11 shrink-0 items-center justify-center rounded-full">
-              <CoffeeIcon className="text-primary size-5" />
-            </div>
-            <div className="flex-1">
-              <p className="font-semibold">{t("pages.dashboard.suggest-configure-rest-title")}</p>
-              <p className="text-muted-foreground mt-0.5 text-sm leading-relaxed">
-                {t("pages.dashboard.suggest-configure-rest-description")}
-              </p>
-            </div>
-            <Button size="sm" className="w-fit shrink-0" asChild>
+        <Banner
+          variant="info"
+          icon={<CoffeeIcon />}
+          title={t("pages.dashboard.suggest-configure-rest-title")}
+          onDismiss={onDismissRestPeriodSuggestion}
+          action={
+            <Button size="sm" asChild>
               <Link to="/settings/rest-preferences">
                 {t("pages.dashboard.suggest-configure-rest-action")}
               </Link>
             </Button>
-          </div>
-        </div>
+          }
+        >
+          {t("pages.dashboard.suggest-configure-rest-description")}
+        </Banner>
       )}
       <WorkdayTable
         workdays={workdays}

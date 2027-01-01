@@ -1,3 +1,4 @@
+import { Banner } from "@/shared/components/Banner"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/Dialog"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "./ui/Drawer"
@@ -9,7 +10,6 @@ import type { addWorkdayFormSchema } from "../zod/add-workday"
 import { TriangleAlertIcon, XIcon } from "lucide-react"
 import type { RestPeriod } from "../models/rest-period"
 import type { GetWorkdayCreationLimitResponse } from "../queries/workday/workday.types"
-import { cn } from "@/lib/utils"
 import { formatThousands } from "../functions/formatThousands"
 
 export interface AddWorkdayDialog {
@@ -44,6 +44,27 @@ export function AddWorkdayDialog({
 
   const isDesktop = useMediaQuery("(min-width: 768px)")
 
+  const creationLimitBanner = creationLimit && (
+    <Banner
+      variant="warning"
+      icon={<TriangleAlertIcon />}
+      title={t("pages.workdays.creation-limit-banner.low-title")}
+    >
+      <div className="mt-1 flex items-center gap-2">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
+          <div
+            className="bg-foreground h-full rounded-full transition-all"
+            style={{ width: `${Math.max(creationLimit.percentage, 2)}%` }}
+          />
+        </div>
+        <span className="text-muted-foreground shrink-0 text-xs font-medium tabular-nums">
+          {formatThousands(creationLimit.response.remaining)}/
+          {formatThousands(creationLimit.response.limit)}
+        </span>
+      </div>
+    </Banner>
+  )
+
   if (isDesktop) {
     return (
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -52,33 +73,7 @@ export function AddWorkdayDialog({
             <DialogTitle>{t("components.add-dorkday-dialog.title")}</DialogTitle>
             <DialogDescription>{t("components.add-dorkday-dialog.description")}</DialogDescription>
           </DialogHeader>
-          {creationLimit && (
-            <div className="relative overflow-hidden rounded-xl border bg-gradient-to-br from-amber-500/5 to-amber-500/10 p-5">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-amber-500/10">
-                  <TriangleAlertIcon className="size-5 text-amber-500" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-sm">{t("pages.workdays.creation-limit-banner.low-title")}</p>
-                  <div className="mt-3 flex items-center gap-2">
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
-                      <div
-                        className={cn(
-                          "h-full rounded-full transition-all",
-                          creationLimit.percentage <= 10 ? "bg-red-500" : "bg-amber-500"
-                        )}
-                        style={{ width: `${Math.max(creationLimit.percentage, 2)}%` }}
-                      />
-                    </div>
-                    <span className="text-muted-foreground shrink-0 text-xs font-medium tabular-nums">
-                      {formatThousands(creationLimit.response.remaining)}/
-                      {formatThousands(creationLimit.response.limit)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+          {creationLimitBanner}
           <AddWorkdayForm
             form={form}
             restPeriods={restPeriods}
@@ -109,30 +104,7 @@ export function AddWorkdayDialog({
           className="flex flex-col gap-4 overflow-y-auto px-4"
           style={{ paddingBottom: "max(1rem, calc(1rem + env(safe-area-inset-bottom)))" }}
         >
-          {creationLimit && (
-            <div className="relative overflow-hidden rounded-xl border bg-gradient-to-br from-amber-500/5 to-amber-500/10 p-5">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-                <div className="flex-1">
-                  <p className="text-sm">{t("pages.workdays.creation-limit-banner.low-title")}</p>
-                  <div className="mt-3 flex items-center gap-2">
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
-                      <div
-                        className={cn(
-                          "h-full rounded-full transition-all",
-                          creationLimit.percentage <= 10 ? "bg-red-500" : "bg-amber-500"
-                        )}
-                        style={{ width: `${Math.max(creationLimit.percentage, 2)}%` }}
-                      />
-                    </div>
-                    <span className="text-muted-foreground shrink-0 text-xs font-medium tabular-nums">
-                      {formatThousands(creationLimit.response.remaining)}/
-                      {formatThousands(creationLimit.response.limit)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+          {creationLimitBanner}
           <AddWorkdayForm
             form={form}
             restPeriods={restPeriods}

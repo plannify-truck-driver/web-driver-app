@@ -1,15 +1,15 @@
+import { Banner } from "@/shared/components/Banner"
 import { WorkdayDocumentGroup } from "@/shared/components/WorkdayDocumentGroup"
 import { Skeleton } from "@/shared/components/ui/Skeleton"
 import type { WorkdayDocument } from "@/shared/models/workday"
 import { Trans, useTranslation } from "react-i18next"
 import {
   CalendarClockIcon,
-  LockIcon,
   RocketIcon,
   DatabaseIcon,
   ShieldCheckIcon,
-  XIcon,
   FileTextIcon,
+  LockIcon,
 } from "lucide-react"
 import { GeneratedBadge } from "@/shared/components/GeneratedBadge"
 import { useState } from "react"
@@ -75,68 +75,50 @@ export default function PageDocuments({
         <p className="text-muted-foreground text-sm">{t("pages.documents.page-description")}</p>
       </div>
       {!hasUpcomingDocuments && hasGeneratedDocuments && isBannerVisible && !isLoadingConfig && (
-        <div className="relative overflow-hidden rounded-xl border bg-gradient-to-br from-amber-500/5 to-amber-500/10 p-5">
-          <LockIcon className="pointer-events-none absolute -right-3 -bottom-3 size-24 rotate-12 text-amber-500/8" />
-          <button
-            onClick={dismissBanner}
-            className="text-muted-foreground/60 hover:text-muted-foreground absolute top-3 right-3 cursor-pointer rounded p-0.5 transition-colors"
-            aria-label={t("pages.documents.generated-banner-dismiss")}
-          >
-            <XIcon size={14} />
-          </button>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-amber-500/10">
-              <LockIcon className="size-5 text-amber-500" />
-            </div>
-            <div className="flex-1">
-              <p className="font-semibold">{t("pages.documents.generated-banner-title")}</p>
-              <p className="text-muted-foreground mt-0.5 text-sm leading-relaxed">
-                <Trans
-                  i18nKey="pages.documents.generated-banner-description"
-                  values={{ months: config?.document_generation_months_ago ?? 3 }}
-                  components={{ badge: <GeneratedBadge /> }}
-                />
-              </p>
-            </div>
+        <Banner
+          variant="info"
+          icon={<LockIcon />}
+          title={t("pages.documents.generated-banner-title")}
+          onDismiss={dismissBanner}
+          action={
             <Button
-              variant="outline"
+              variant="link"
               size="sm"
-              className="w-fit shrink-0"
+              className="h-auto p-0 underline"
               onClick={() => setIsWhyDialogOpen(true)}
             >
               {t("pages.documents.generated-banner-why")}
             </Button>
-          </div>
-        </div>
+          }
+        >
+          <Trans
+            i18nKey="pages.documents.generated-banner-description"
+            values={{ months: config?.document_generation_months_ago ?? 3 }}
+            components={{ badge: <GeneratedBadge /> }}
+          />
+        </Banner>
       )}
       {hasUpcomingDocuments && (
-        <div className="relative overflow-hidden rounded-xl border bg-gradient-to-br from-amber-500/5 to-amber-500/10 p-5">
-          <CalendarClockIcon className="pointer-events-none absolute -right-3 -bottom-3 size-24 rotate-12 text-amber-500/8" />
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-amber-500/10">
-              <CalendarClockIcon className="size-5 text-amber-500" />
-            </div>
-            <div className="flex-1">
-              <p className="font-semibold">
-                {t("pages.documents.upcoming-banner-title", { count: upcomingDocuments.length })}
-              </p>
-              <p className="text-muted-foreground mt-0.5 text-sm leading-relaxed">
-                {t("pages.documents.upcoming-banner-description", {
-                  count: upcomingDocuments.length,
-                  month: upcomingMonth,
-                })}
-              </p>
-            </div>
+        <Banner
+          variant="warning"
+          icon={<CalendarClockIcon />}
+          title={t("pages.documents.upcoming-banner-title", { count: upcomingDocuments.length })}
+          action={
             <Button
               variant="outline"
               size="sm"
-              className="w-fit shrink-0"
+              className="text-foreground"
               onClick={() => setIsWhyDialogOpen(true)}
             >
               {t("pages.documents.generated-banner-why")}
             </Button>
-          </div>
-        </div>
+          }
+        >
+          {t("pages.documents.upcoming-banner-description", {
+            count: upcomingDocuments.length,
+            month: upcomingMonth,
+          })}
+        </Banner>
       )}
       <Dialog open={isWhyDialogOpen} onOpenChange={setIsWhyDialogOpen}>
         <DialogContent className="sm:max-w-[440px]">

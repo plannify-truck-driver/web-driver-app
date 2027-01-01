@@ -1,9 +1,9 @@
+import { Banner } from "@/shared/components/Banner"
 import { useTranslation } from "react-i18next"
 import {
   Trash2Icon,
   RotateCcwIcon,
   LockIcon,
-  X,
   ArrowLeftIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -68,28 +68,15 @@ export default function PageWorkdayGarbage({
       </div>
 
       {documentGeneratedErrorDate && (
-        <div className="from-destructive/5 to-destructive/10 relative overflow-hidden rounded-xl border bg-gradient-to-br p-4">
-          <button
-            onClick={onDismissDocumentGeneratedError}
-            className="text-muted-foreground/60 hover:text-muted-foreground absolute top-3 right-3 cursor-pointer rounded p-0.5 transition-colors"
-          >
-            <X size={14} />
-          </button>
-          <div className="flex items-start gap-3 pr-4 sm:items-center">
-            <div className="bg-destructive/10 flex size-9 shrink-0 items-center justify-center rounded-full">
-              <LockIcon className="text-destructive size-4" />
-            </div>
-            <p className="text-sm leading-relaxed">
-              {t("pages.workdays.errors.workday-document-already-generated", {
-                month: new Date(documentGeneratedErrorDate + "T00:00:00").toLocaleDateString(
-                  i18n.language,
-                  { month: "long" }
-                ),
-                year: new Date(documentGeneratedErrorDate + "T00:00:00").getFullYear(),
-              })}
-            </p>
-          </div>
-        </div>
+        <Banner variant="error" icon={<LockIcon />} onDismiss={onDismissDocumentGeneratedError}>
+          {t("pages.workdays.errors.workday-document-already-generated", {
+            month: new Date(documentGeneratedErrorDate + "T00:00:00").toLocaleDateString(
+              i18n.language,
+              { month: "long" }
+            ),
+            year: new Date(documentGeneratedErrorDate + "T00:00:00").getFullYear(),
+          })}
+        </Banner>
       )}
 
       {isLoading ? (

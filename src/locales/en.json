@@ -128,8 +128,7 @@
       "workday-end-disabled": "The {{maxHours}}h time limit to end the workday has been exceeded. Please wait until tomorrow or configure a different maximum duration in your application preferences.",
       "suggest-configure-rest-title": "Automate your break detection",
       "suggest-configure-rest-description": "Configure your rest periods so Plannify can automatically assign the right break duration when you end your workday.",
-      "suggest-configure-rest-action": "Configure rest periods",
-      "suggest-configure-rest-dismiss": "Dismiss"
+      "suggest-configure-rest-action": "Configure rest periods"
     },
     "workdays": {
       "page-title": "Workdays",
@@ -206,7 +205,6 @@
       "add-workday": "Add a workday",
       "generated-banner-title": "Some statements have been permanently generated",
       "generated-banner-description": "Statements marked <badge></badge> are finalized and their workdays can no longer be edited. This happens automatically once a statement is over {{months}} months old.",
-      "generated-banner-dismiss": "Dismiss",
       "generated-banner-why": "Discover why",
       "upcoming-banner-title_one": "A statement will soon be permanently generated",
       "upcoming-banner-title_other": "Some statements will soon be permanently generated",
@@ -817,6 +815,7 @@
   "common": {
     "load-error": "Some data could not be loaded. Check your internet connection and try again.",
     "retry": "Try again",
+    "close": "Close",
     "back": "Back",
     "next": "Next",
     "continue": "Continue",

@@ -1,10 +1,13 @@
+import { Banner } from "@/shared/components/Banner"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/Dialog"
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "./ui/Drawer"
 import {
   ArrowLeftIcon,
+  CircleCheckIcon,
   FileChartColumnIncreasingIcon,
   FileCodeIcon,
+  TriangleAlertIcon,
   UploadIcon,
   XIcon,
 } from "lucide-react"
@@ -162,22 +165,18 @@ export function ImportWorkdaysFromFileDialog({
           </div>
           {isFileFromPlannify ? (
             <div className="flex flex-col gap-4">
-              <div className="rounded-md bg-green-50 p-4">
-                <p className="text-sm text-green-800">
-                  {t("components.import-workdays-from-file-dialog.recognized-file")}
-                </p>
-              </div>
+              <Banner variant="success" icon={<CircleCheckIcon />}>
+                {t("components.import-workdays-from-file-dialog.recognized-file")}
+              </Banner>
               <Button className="w-full rounded-xl py-6 text-base font-semibold" onClick={() => {}}>
                 {t("components.import-workdays-from-file-dialog.import-button")}
               </Button>
             </div>
           ) : (
             <div className="flex flex-col gap-4">
-              <div className="rounded-md bg-yellow-50 p-4">
-                <p className="text-sm text-yellow-800">
-                  {t("components.import-workdays-from-file-dialog.unrecognized-file")}
-                </p>
-              </div>
+              <Banner variant="warning" icon={<TriangleAlertIcon />}>
+                {t("components.import-workdays-from-file-dialog.unrecognized-file")}
+              </Banner>
               <Button
                 className="w-full rounded-xl py-6 text-base font-semibold"
                 onClick={() => setView("mapping")}

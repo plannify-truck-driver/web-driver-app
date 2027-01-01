@@ -1,3 +1,4 @@
+import { Banner } from "@/shared/components/Banner"
 import { useEffect, useMemo, useState } from "react"
 import type { RestPeriod } from "@/shared/models/rest-period"
 import {
@@ -365,17 +366,13 @@ export default function PageRestPreferences({
         </div>
 
         {/* How it works */}
-        <div className="bg-muted/40 flex gap-3 rounded-lg border p-4">
-          <InfoIcon className="text-muted-foreground mt-0.5 size-4 shrink-0" />
-          <div className="flex flex-col gap-0.5">
-            <p className="text-sm font-medium">
-              {t("pages.settings.rest-preferences.how-it-works-title")}
-            </p>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {t("pages.settings.rest-preferences.how-it-works-description")}
-            </p>
-          </div>
-        </div>
+        <Banner
+          variant="info"
+          icon={<InfoIcon />}
+          title={t("pages.settings.rest-preferences.how-it-works-title")}
+        >
+          {t("pages.settings.rest-preferences.how-it-works-description")}
+        </Banner>
 
         {/* Configuration */}
         <div className="flex flex-col gap-3">
@@ -453,12 +450,9 @@ export default function PageRestPreferences({
 
         {/* Incomplete configuration warning */}
         {localPeriods.length > 0 && !isConfigurationComplete && (
-          <div className="flex gap-2.5 rounded-lg border border-amber-200 bg-amber-50/60 p-3 dark:border-amber-800/60 dark:bg-amber-950/20">
-            <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-amber-500" />
-            <p className="text-sm text-amber-700 dark:text-amber-400">
-              {t("pages.settings.rest-preferences.warning.incomplete")}
-            </p>
-          </div>
+          <Banner variant="warning" icon={<TriangleAlertIcon />}>
+            {t("pages.settings.rest-preferences.warning.incomplete")}
+          </Banner>
         )}
 
         {/* Action bar */}
