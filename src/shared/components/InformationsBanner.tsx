@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils"
 import { getInformationMessage } from "@/shared/functions/getInformationMessage"
 import { getInformationPeriod } from "@/shared/functions/getInformationPeriod"
 import { getVisibleInformations } from "@/shared/functions/getVisibleInformations"
@@ -30,41 +31,34 @@ export function InformationsBanner({ informations, driver }: InformationsBannerP
         const message = replaceInformationVariables(rawMessage, driver)
 
         const isWarning = information.type === "WARNING"
-        const period = getInformationPeriod(information, i18n.language, t)
+        const period = information.show_dates
+          ? getInformationPeriod(information, i18n.language, t)
+          : null
+
+        const Icon = isWarning ? TriangleAlertIcon : InfoIcon
 
         return (
           <div
             key={`${information.start_at}-${index}`}
-            className={
-              isWarning
-                ? "to-background flex flex-col gap-2 rounded-lg border border-amber-200 bg-gradient-to-br from-amber-500/10 p-4 dark:border-amber-900/50"
-                : "to-background flex flex-col gap-2 rounded-lg border border-blue-200 bg-gradient-to-br from-blue-500/10 p-4 dark:border-blue-900/50"
-            }
+            className={cn(
+              "flex flex-col gap-1 p-4",
+              isWarning ? "bg-[#c1570b]/10 text-[#c1570b]" : "bg-primary/10 text-primary"
+            )}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span
-                className={
-                  isWarning
-                    ? "flex items-center gap-2 text-sm font-medium text-amber-600 dark:text-amber-400"
-                    : "flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400"
-                }
-              >
-                {isWarning ? (
-                  <TriangleAlertIcon className="size-4" />
-                ) : (
-                  <InfoIcon className="size-4" />
-                )}
+            <div className="flex gap-2">
+              <Icon className="size-6 shrink-0" aria-hidden />
+              <p className="text-base leading-6 font-bold">
                 {t(
                   isWarning
                     ? "pages.account.informations.warning-label"
                     : "pages.account.informations.info-label"
                 )}
-              </span>
-              <span className="bg-muted text-muted-foreground rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap">
-                {period}
-              </span>
+              </p>
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-line">
+            {period != null && (
+              <p className="text-muted-foreground text-xs leading-5 sm:pl-8">{period}</p>
+            )}
+            <p className="text-foreground text-base leading-6 break-words whitespace-pre-line sm:pl-8">
               {message}
             </p>
           </div>
